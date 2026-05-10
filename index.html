@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1818">
+<title>CFT · Week 11–17 May 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070F0F;
+  --bg-2:#0E1A1A;
+  --surface:#132424;
+  --surface-2:#1A2E2E;
+  --line:rgba(0,217,217,.10);
+  --line-2:rgba(0,217,217,.18);
+  --teal:#00D9D9;
+  --teal-mid:#00B5B5;
+  --teal-deep:#006666;
+  --amber:#FFB347;
+  --amber-bright:#FF9F40;
+  --rose:#FF6B7A;
+  --green:#5DE898;
+  --ink:#E6F2F2;
+  --ink-mid:#9DB5B5;
+  --ink-dim:#6B8585;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -24px rgba(0,0,0,.6);
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:"ss01","cv11";font-size:15px;line-height:1.55;letter-spacing:-.005em;min-height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(0,217,217,.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255,179,71,.04), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* ── Topbar ────────────────────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(7,15,15,.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1320px;margin:0 auto;
+  padding:14px 24px;
+  display:flex;align-items:center;gap:18px;
+}
+.brand{
+  font-family:"Fraunces",serif;font-weight:600;font-size:18px;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:12px;color:var(--ink);
+}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;
+  background: conic-gradient(from 220deg at 50% 50%, var(--teal), var(--teal-deep), var(--teal));
+  box-shadow: 0 6px 20px -6px rgba(0,217,217,.5), inset 0 0 0 1px rgba(255,255,255,.08);
+  position:relative;
+}
+.brand-mark::after{
+  content:"";position:absolute;inset:6px;border-radius:5px;
+  background:var(--bg);
+}
+.brand-mark::before{
+  content:"";position:absolute;inset:10px;border-radius:2px;
+  background:var(--teal);
+  box-shadow:0 0 14px var(--teal);
+}
+.brand-meta{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.14em
+}
+
+.spacer{flex:1}
+
+.topbar-progress{
+  display:flex;align-items:center;gap:14px;
+  padding:7px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.progress-ring{
+  width:30px;height:30px;flex-shrink:0;
+}
+.progress-ring circle{fill:none;stroke-width:3;}
+.progress-ring .bg{stroke:var(--surface-2)}
+.progress-ring .fg{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)}
+.progress-text{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);font-weight:500}
+.progress-text small{color:var(--ink-dim);font-weight:400;margin-left:4px}
+
+.reset-btn{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-mid);
+  padding:9px 14px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;
+  transition:.2s ease;
+}
+.reset-btn:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ── Container ─────────────────────────────────────────────────────────── */
+.wrap{max-width:1320px;margin:0 auto;padding:32px 24px 80px}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.hero{
+  padding: 28px 32px 32px;
+  border-radius: 22px;
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgba(0,217,217,.10), transparent 60%),
+    linear-gradient(180deg, var(--surface), var(--bg-2));
+  border:1px solid var(--line);
+  box-shadow: var(--shadow);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,217,217,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,217,217,.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask: radial-gradient(800px 400px at 100% 0%, black, transparent 80%);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.hero-eyebrow{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--teal);
+  letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:var(--teal)}
+.hero-title{
+  font-family:"Fraunces",serif;font-weight:400;font-variation-settings: "opsz" 144;
+  font-size: clamp(34px, 4vw, 54px); line-height:1.05;letter-spacing:-.02em;
+  margin:0 0 6px;color:var(--ink);
+}
+.hero-title em{font-style:italic;color:var(--teal);font-weight:300}
+.hero-sub{
+  color:var(--ink-mid);font-size:15px;max-width:60ch;margin:8px 0 0
+}
+.hero-side{
+  display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-dim);
+  text-align:right;
+}
+.hero-side strong{color:var(--ink);font-weight:500}
+
+/* ── Critical bar ──────────────────────────────────────────────────────── */
+.critical-bar{
+  margin-top:18px;padding:14px 18px;border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,159,64,.08), rgba(255,159,64,.02));
+  border:1px solid rgba(255,159,64,.22);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.crit-pill{
+  font-family:"JetBrains Mono",monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--amber-bright);font-weight:600;
+  padding:5px 10px;border-radius:6px;background:rgba(255,159,64,.10);
+  border:1px solid rgba(255,159,64,.25);
+}
+.crit-text{color:var(--ink);font-size:14px}
+.crit-text b{color:var(--amber-bright);font-weight:600}
+
+/* ── Filter row ────────────────────────────────────────────────────────── */
+.filter-row{
+  display:flex;align-items:center;gap:10px;margin:32px 0 18px;flex-wrap:wrap;
+}
+.filter-label{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-dim);
+  text-transform:uppercase;letter-spacing:.14em;margin-right:6px;
+}
+.chip{
+  appearance:none;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink-mid);font-family:inherit;font-size:13px;font-weight:500;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  transition: all .2s cubic-bezier(.22,1,.36,1);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip.active{
+  background:var(--teal);color:var(--bg);border-color:var(--teal);
+  box-shadow:0 6px 18px -6px rgba(0,217,217,.6);
+}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ── Grid ──────────────────────────────────────────────────────────────── */
+.days{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap:18px;
+}
+
+.day{
+  position:relative;
+  border-radius:18px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+  border:1px solid var(--line);
+  padding:22px 22px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color .25s, transform .25s;
+  overflow:hidden;
+}
+.day:hover{border-color:var(--line-2)}
+.day.today{
+  border-color: rgba(0,217,217,.45);
+  box-shadow: 0 0 0 1px rgba(0,217,217,.18), 0 24px 48px -24px rgba(0,217,217,.25);
+}
+.day.today::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background: linear-gradient(180deg, var(--teal), transparent);
+}
+.day.weekend{background: linear-gradient(180deg, rgba(19,36,36,.55), rgba(14,26,26,.55))}
+
+.day-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--line);
+}
+.day-name{
+  font-family:"Fraunces",serif;font-weight:500;font-size:22px;letter-spacing:-.01em;
+  color:var(--ink);
+}
+.day-date{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-dim);
+  text-transform:uppercase;letter-spacing:.14em;
+}
+.today-badge{
+  font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--bg);
+  background:var(--teal);padding:3px 7px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+  margin-left:8px;
+}
+
+.day-stats{
+  display:flex;gap:14px;margin-bottom:14px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-dim);
+}
+.day-stats span b{color:var(--ink);font-weight:500}
+.day-stats .done b{color:var(--green)}
+.day-stats .crit b{color:var(--amber-bright)}
+
+/* ── Tasks ─────────────────────────────────────────────────────────────── */
+.task{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:11px 12px;border-radius:10px;
+  cursor:pointer;
+  transition: background .15s ease;
+  position:relative;
+  border: 1px solid transparent;
+  margin: 0 -12px;
+}
+.task:hover{background:rgba(0,217,217,.04)}
+.task.crit{background: linear-gradient(90deg, rgba(255,159,64,.06), transparent)}
+.task.crit:hover{background: linear-gradient(90deg, rgba(255,159,64,.10), rgba(255,159,64,.02))}
+
+.check{
+  flex-shrink:0;width:18px;height:18px;border-radius:5px;
+  border:1.5px solid var(--ink-dim);
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+  transition: all .2s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.task.crit .check{border-color:var(--amber-bright)}
+.task.done .check{
+  background:var(--teal);border-color:var(--teal);
+}
+.task.done .check::after{
+  content:"";width:4px;height:8px;
+  border:solid var(--bg);border-width:0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px,-1px);
+  margin-bottom:2px;
+}
+.task.done .text{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:rgba(0,217,217,.4);text-decoration-thickness:1.5px}
+
+.task-body{flex:1;min-width:0}
+.text{font-size:13.5px;color:var(--ink);line-height:1.45}
+.task-meta{
+  display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;
+}
+.owner{
+  font-family:"JetBrains Mono",monospace;font-size:10px;
+  text-transform:uppercase;letter-spacing:.10em;font-weight:600;
+  padding:2px 7px;border-radius:4px;
+  background:var(--surface-2);color:var(--ink-mid);
+  border:1px solid var(--line);
+}
+.owner.hari{background:rgba(0,217,217,.10);color:var(--teal);border-color:rgba(0,217,217,.25)}
+.owner.rahul{background:rgba(255,159,64,.10);color:var(--amber-bright);border-color:rgba(255,159,64,.25)}
+.owner.deep,.owner.deeplata{background:rgba(125,180,255,.10);color:#9CC3FF;border-color:rgba(125,180,255,.25)}
+.owner.vineet{background:rgba(93,232,152,.10);color:var(--green);border-color:rgba(93,232,152,.25)}
+.owner.revathy{background:rgba(255,107,122,.10);color:var(--rose);border-color:rgba(255,107,122,.25)}
+.owner.cs{background:rgba(200,160,255,.10);color:#C8A0FF;border-color:rgba(200,160,255,.25)}
+.owner.all{background:var(--surface-2);color:var(--ink-mid)}
+
+.tag{
+  font-family:"JetBrains Mono",monospace;font-size:10px;
+  text-transform:uppercase;letter-spacing:.10em;
+  color:var(--ink-dim);padding:2px 7px;border-radius:4px;
+  background:transparent;border:1px solid var(--line);
+}
+.tag.hard{color:var(--amber-bright);border-color:rgba(255,159,64,.30);background:rgba(255,159,64,.05)}
+.tag.overdue{color:var(--rose);border-color:rgba(255,107,122,.30);background:rgba(255,107,122,.06)}
+
+/* ── Section split ─────────────────────────────────────────────────────── */
+.section-title{
+  font-family:"Fraunces",serif;font-weight:400;font-variation-settings: "opsz" 144;
+  font-size:30px;letter-spacing:-.02em;color:var(--ink);margin:64px 0 6px;
+}
+.section-title em{font-style:italic;color:var(--teal);font-weight:300}
+.section-sub{color:var(--ink-mid);font-size:14px;margin:0 0 22px;max-width:60ch}
+
+/* ── Two-col grid ──────────────────────────────────────────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.panel{
+  border-radius:18px;border:1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  padding:22px;box-shadow: var(--shadow);
+}
+.panel h3{
+  font-family:"Fraunces",serif;font-weight:500;font-size:20px;margin:0 0 14px;color:var(--ink);
+  letter-spacing:-.01em;
+}
+
+/* Risk list */
+.risk-item{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;
+  padding:12px 0;border-bottom:1px dashed var(--line);
+}
+.risk-item:last-child{border-bottom:0}
+.risk-sev{
+  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;
+  padding:4px 8px;border-radius:5px;height:fit-content;
+  background:rgba(255,159,64,.12);color:var(--amber-bright);
+}
+.risk-sev.high{background:rgba(255,107,122,.12);color:var(--rose)}
+.risk-text{font-size:13.5px;color:var(--ink);line-height:1.5}
+.risk-text small{display:block;color:var(--ink-mid);margin-top:4px;font-size:12px}
+
+/* DoD list */
+.dod-item{
+  display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);
+  align-items:flex-start;
+}
+.dod-item:last-child{border-bottom:0}
+.dod-icon{
+  width:18px;height:18px;border-radius:5px;
+  border:1.5px solid var(--teal-deep);
+  flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--teal);
+}
+.dod-text{font-size:13.5px;color:var(--ink);line-height:1.5}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.foot{
+  margin-top:80px;padding-top:32px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:14px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-dim);
+  text-transform:uppercase;letter-spacing:.12em;
+}
+.foot a{color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(0,217,217,.4)}
+.foot a:hover{border-bottom-color:var(--teal)}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.day{animation:fadeUp .5s cubic-bezier(.22,1,.36,1) backwards}
+.day:nth-child(1){animation-delay:.05s}
+.day:nth-child(2){animation-delay:.10s}
+.day:nth-child(3){animation-delay:.15s}
+.day:nth-child(4){animation-delay:.20s}
+.day:nth-child(5){animation-delay:.25s}
+.day:nth-child(6){animation-delay:.30s}
+.day:nth-child(7){animation-delay:.35s}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,217,217,.5)}
+  50%{box-shadow:0 0 0 6px rgba(0,217,217,0)}
+}
+.brand-mark::before{animation: pulse 2.5s ease-in-out infinite}
+
+/* ── Mobile ────────────────────────────────────────────────────────────── */
+@media (max-width: 760px){
+  .topbar-inner{padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .topbar-progress{padding:5px 10px;gap:10px}
+  .progress-ring{width:24px;height:24px}
+  .wrap{padding:18px 16px 60px}
+  .hero{padding:22px 18px}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-side{align-items:flex-start;text-align:left}
+  .hero-title{font-size:32px}
+  .days{grid-template-columns:1fr;gap:14px}
+  .two-col{grid-template-columns:1fr}
+  .section-title{font-size:24px;margin-top:44px}
+  .reset-btn{font-size:12px;padding:7px 10px}
+}
+@media (max-width: 420px){
+  .brand{font-size:15px}
+  .brand-meta{display:none}
+}
+
+/* small print-friendly */
+@media print{
+  body{background:white;color:black}
+  .topbar,.foot,.reset-btn,.filter-row{display:none}
+  .day,.panel,.hero{break-inside:avoid;border-color:#ddd;background:white;color:black;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ── Topbar ───────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div>CarbonFuelTech</div>
+        <div class="brand-meta">Week tracker · 11–17 May 2026</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+
+    <div class="topbar-progress" title="Tasks completed this week">
+      <svg class="progress-ring" viewBox="0 0 36 36">
+        <circle class="bg" cx="18" cy="18" r="15"></circle>
+        <circle class="fg" cx="18" cy="18" r="15"
+                stroke-dasharray="94.25" stroke-dashoffset="94.25"
+                transform="rotate(-90 18 18)" id="progress-ring-fg"></circle>
+      </svg>
+      <div class="progress-text"><span id="progress-pct">0%</span><small><span id="progress-count">0/0</span></small></div>
+    </div>
+
+    <button class="reset-btn" id="reset-btn" title="Clear my checkmarks">Reset</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">Operations · Week 19</p>
+        <h1 class="hero-title">First full week<br>under the <em>v2.0 plan</em>.</h1>
+        <p class="hero-sub">Vineet's weekly/monthly reporting cycle starts. Subscription money clears on the 14th. Bank account, ADT-1 prep, and SIE Report 1 all need to land before next Monday.</p>
+      </div>
+      <div class="hero-side">
+        <div><strong>Mon 11 May 2026</strong></div>
+        <div>5 weekdays · 2 weekend</div>
+        <div>Last sync: <span id="last-sync">just now</span></div>
+      </div>
+    </div>
+
+    <div class="critical-bar">
+      <span class="crit-pill">⚠ Hard deadlines</span>
+      <span class="crit-text"><b>Wed 14 May</b> · all 4 founders remit ₹25,000 subscription · <b>Mon 20 May</b> · ADT-1 + SIE Report 1</span>
+    </div>
+  </section>
+
+  <!-- ── Filter ──────────────────────────────────────────── -->
+  <div class="filter-row" id="filter-row">
+    <span class="filter-label">Filter by owner</span>
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="hari"><span class="chip-dot"></span>Hari</button>
+    <button class="chip" data-filter="rahul"><span class="chip-dot"></span>Rahul</button>
+    <button class="chip" data-filter="vineet"><span class="chip-dot"></span>Vineet</button>
+    <button class="chip" data-filter="deeplata"><span class="chip-dot"></span>Deep Lata</button>
+    <button class="chip" data-filter="revathy"><span class="chip-dot"></span>Revathy</button>
+    <button class="chip" data-filter="cs"><span class="chip-dot"></span>CS Sneha</button>
+  </div>
+
+  <!-- ── Days ───────────────────────────────────────────── -->
+  <div class="days" id="days"></div>
+
+  <!-- ── Risks + DoD ────────────────────────────────────── -->
+  <h2 class="section-title">Watch-outs &amp; <em>end-of-week</em>.</h2>
+  <p class="section-sub">Track these alongside the daily flow. The right column is the bar for declaring this week "done".</p>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Risks &amp; watch-outs</h3>
+      <div id="risk-list"></div>
+    </div>
+    <div class="panel">
+      <h3>End-of-week definition of done</h3>
+      <div id="dod-list"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="foot">
+    <div>CFT Internal · Operations Plan v2.0</div>
+    <div>Progress saved on this device · <a href="#" id="export-btn">Export my state</a></div>
+  </footer>
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════
+const TODAY_KEY = "mon"; // Monday 11 May 2026
+
+const days = [
+  { key:"mon", name:"Monday",    date:"11 May", weekend:false, tasks:[
+    { id:"m1", text:"Vineet submits Weekly Plan to Rahul (10:00 AM) — first under v2.0", owner:"vineet", crit:true },
+    { id:"m2", text:"Vineet also submits May Monthly Plan retroactively (was due 1 May)", owner:"vineet", tag:"overdue" },
+    { id:"m3", text:"Founders' Review meeting — Vineet presents work-done", owner:"all" },
+    { id:"m4", text:"Verify HDFC current account status; obtain account number + IFSC", owner:"hari", tag:"overdue" },
+    { id:"m5", text:"Iyona dispatches deadline reminders to all 4 founders for 14 May NEFT", owner:"hari" },
+    { id:"m6", text:"Email IIT Madras Incubation Cell to initiate formal registration (SIE MoU 10.7)", owner:"hari", tag:"overdue" },
+  ]},
+  { key:"tue", name:"Tuesday",   date:"12 May", weekend:false, tasks:[
+    { id:"t1", text:"Send NEFT instructions + account details to all 4 founders", owner:"hari", crit:true },
+    { id:"t2", text:"Finalise Dr. Revathy's employment agreement; share for sign-off", owner:"hari", tag:"overdue" },
+    { id:"t3", text:"CS Sneha confirms ADT-1 documents ready + IndiaFilings consent on file", owner:"cs" },
+    { id:"t4", text:"Begin SIE Report 1 outline (Phase 1 deliverables, photos, bank statement)", owner:"deeplata" },
+    { id:"t5", text:"Brief Adv. Sriram RB on patent assignment from individuals to CFT Pvt Ltd", owner:"deeplata" },
+  ]},
+  { key:"wed", name:"Wednesday", date:"13 May", weekend:false, tasks:[
+    { id:"w1", text:"Technical Review meeting — Vineet, Revathy, all interns", owner:"vineet" },
+    { id:"w2", text:"Personal call to any founder yet to remit subscription money", owner:"rahul", crit:true },
+    { id:"w3", text:"Coordinate with Adv. Sriram on patent disclosure pipeline (Q2 filings)", owner:"deeplata" },
+    { id:"w4", text:"Issue designation appointment letters (CEO/COO/CTO/HoR) — Board Res 16", owner:"hari" },
+    { id:"w5", text:"Close out Dr. Revathy's signed employment agreement", owner:"hari", crit:true },
+  ]},
+  { key:"thu", name:"Thursday",  date:"14 May", weekend:false, tasks:[
+    { id:"th1", text:"★ All 4 founders remit ₹25,000 each via NEFT from KYC-verified personal accounts", owner:"all", crit:true, tag:"hard" },
+    { id:"th2", text:"Rahul confirms receipt against bank statement; flag any non-remittance to CEO", owner:"rahul", crit:true },
+    { id:"th3", text:"Hari logs into esic.gov.in and starts ESIC dormancy marking", owner:"hari" },
+    { id:"th4", text:"Update statutory Register of Members with subscription receipt", owner:"hari" },
+  ]},
+  { key:"fri", name:"Friday",    date:"15 May", weekend:false, tasks:[
+    { id:"f1", text:"Vineet submits Weekly Work-Done Report to Rahul (5:00 PM)", owner:"vineet", crit:true },
+    { id:"f2", text:"Project Progress Review — Deep Lata, Rahul, Revathy", owner:"deeplata" },
+    { id:"f3", text:"Revathy submits intern timesheets + weekly task tracker", owner:"revathy" },
+    { id:"f4", text:"Rahul completes any due fortnightly performance reviews", owner:"rahul" },
+    { id:"f5", text:"SIE Report 1 first complete draft ready for Deep Lata's review", owner:"revathy" },
+    { id:"f6", text:"Rahul circulates monthly staff performance summary to CEO", owner:"rahul" },
+  ]},
+  { key:"sat", name:"Saturday",  date:"16 May", weekend:true, tasks:[
+    { id:"s1", text:"Light review of SIE Report 1 draft", owner:"deeplata" },
+    { id:"s2", text:"Vineet prepares Monday board presentation slides", owner:"vineet" },
+  ]},
+  { key:"sun", name:"Sunday",    date:"17 May", weekend:true, tasks:[
+    { id:"su1", text:"Final SIE Report 1 polish ahead of Tue submission window", owner:"deeplata" },
+    { id:"su2", text:"Vineet finalises next week's plan for Monday 10 AM submission", owner:"vineet" },
+  ]},
+];
+
+const risks = [
+  { sev:"high", text:"Bank account not open by 11 May", note:"Hari + Rahul to escalate at HDFC ITC Centre branch today." },
+  { sev:"high", text:"A founder fails to remit by 14 May", note:"No INC-20A possible. Rahul to call each founder personally on 12 & 13 May." },
+  { sev:"high", text:"Revathy's contract still not executed", note:"She is working without legal employment basis. Close by 13 May." },
+  { sev:"med",  text:"ADT-1 documents not finalised by 18 May", note:"Risks 30-day statutory deadline. CS Sneha to confirm by 14 May." },
+  { sev:"med",  text:"Vineet's first v2.0 cycle slips", note:"Plan or report missed → CTO Rahul logs and flags; pattern triggers escalation." },
+];
+
+const dod = [
+  "HDFC account operational with statement showing all 4 subscription remittances received",
+  "Dr. Revathy's signed employment agreement on file",
+  "Vineet's first complete v2.0 cycle done (plan + report submitted, board presentation delivered)",
+  "May Monthly Plan from Vineet on record",
+  "SIE Report 1 ≥ 70% drafted",
+  "ADT-1 filing pack ready with CS Sneha for 18–20 May filing",
+  "ESIC dormancy marked on portal",
+  "Patent assignment workflow initiated with Adv. Sriram RB",
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════
+const STORAGE_KEY = "cft_week_tracker_v1";
+let state = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) state = JSON.parse(raw);
+} catch(e){ state = {}; }
+
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════════
+function ownerLabel(o){
+  return ({
+    hari:"Hari", rahul:"Rahul", vineet:"Vineet",
+    deeplata:"Deep Lata", revathy:"Revathy", cs:"CS Sneha",
+    all:"Everyone"
+  })[o] || o;
+}
+
+function renderDays(filter="all"){
+  const root = document.getElementById("days");
+  root.innerHTML = "";
+
+  let total = 0, done = 0, crit = 0;
+
+  days.forEach(d => {
+    const visibleTasks = filter === "all"
+      ? d.tasks
+      : d.tasks.filter(t => t.owner === filter || t.owner === "all");
+    if (filter !== "all" && visibleTasks.length === 0) return;
+
+    const dDone = visibleTasks.filter(t => state[t.id]).length;
+    const dCrit = visibleTasks.filter(t => t.crit && !state[t.id]).length;
+    total += visibleTasks.length;
+    done  += dDone;
+    crit  += dCrit;
+
+    const dayEl = document.createElement("section");
+    dayEl.className = `day ${d.weekend?"weekend":""} ${d.key===TODAY_KEY?"today":""}`;
+    dayEl.innerHTML = `
+      <div class="day-head">
+        <div>
+          <div class="day-name">${d.name}${d.key===TODAY_KEY?'<span class="today-badge">Today</span>':''}</div>
+        </div>
+        <div class="day-date">${d.date}</div>
+      </div>
+      <div class="day-stats">
+        <span><b>${visibleTasks.length}</b> task${visibleTasks.length!==1?"s":""}</span>
+        <span class="done"><b>${dDone}</b> done</span>
+        ${dCrit>0?`<span class="crit"><b>${dCrit}</b> critical</span>`:''}
+      </div>
+      <div class="task-list" data-day="${d.key}"></div>
+    `;
+    const list = dayEl.querySelector(".task-list");
+    visibleTasks.forEach(t => {
+      const isDone = !!state[t.id];
+      const taskEl = document.createElement("div");
+      taskEl.className = `task ${t.crit?"crit":""} ${isDone?"done":""}`;
+      taskEl.dataset.id = t.id;
+      taskEl.innerHTML = `
+        <div class="check"></div>
+        <div class="task-body">
+          <div class="text">${t.text}</div>
+          <div class="task-meta">
+            <span class="owner ${t.owner}">${ownerLabel(t.owner)}</span>
+            ${t.tag === "hard" ? '<span class="tag hard">Hard deadline</span>' : ''}
+            ${t.tag === "overdue" ? '<span class="tag overdue">Overdue</span>' : ''}
+            ${t.crit ? '<span class="tag hard">Critical</span>' : ''}
+          </div>
+        </div>
+      `;
+      taskEl.addEventListener("click", () => {
+        state[t.id] = !state[t.id];
+        saveState();
+        renderDays(currentFilter);
+      });
+      list.appendChild(taskEl);
+    });
+
+    root.appendChild(dayEl);
+  });
+
+  // Update top progress
+  const pct = total === 0 ? 0 : Math.round((done/total)*100);
+  document.getElementById("progress-pct").textContent = pct + "%";
+  document.getElementById("progress-count").textContent = `${done}/${total}`;
+  const ring = document.getElementById("progress-ring-fg");
+  const circumference = 2 * Math.PI * 15;
+  ring.setAttribute("stroke-dasharray", circumference);
+  ring.setAttribute("stroke-dashoffset", circumference - (pct/100) * circumference);
+}
+
+function renderRisks(){
+  const root = document.getElementById("risk-list");
+  root.innerHTML = risks.map(r => `
+    <div class="risk-item">
+      <span class="risk-sev ${r.sev}">${r.sev==="high"?"High":"Medium"}</span>
+      <div class="risk-text">${r.text}<small>${r.note}</small></div>
+    </div>
+  `).join("");
+}
+
+function renderDod(){
+  const root = document.getElementById("dod-list");
+  root.innerHTML = dod.map(item => `
+    <div class="dod-item">
+      <div class="dod-icon">✓</div>
+      <div class="dod-text">${item}</div>
+    </div>
+  `).join("");
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════════════════════════════
+let currentFilter = "all";
+
+document.getElementById("filter-row").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  renderDays(currentFilter);
+});
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+  if (confirm("Clear all your checkmarks for this week?")) {
+    state = {};
+    saveState();
+    renderDays(currentFilter);
+  }
+});
+
+document.getElementById("export-btn").addEventListener("click", e => {
+  e.preventDefault();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `cft-week-tracker-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// ── Live time stamp
+function updateSync(){
+  const t = new Date();
+  document.getElementById("last-sync").textContent =
+    t.toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" });
+}
+setInterval(updateSync, 30000);
+updateSync();
+
+// ── Boot
+renderDays();
+renderRisks();
+renderDod();
+</script>
+</body>
+</html>
